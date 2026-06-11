@@ -3,8 +3,6 @@ import {
   getCompetitionInfo,
   getCompetitionMatches,
   getCompetitionStandings,
-  getMockMatches,
-  getMockStandings,
   hasApiToken,
   TRACKED_COMPETITIONS,
 } from "@/lib/football-data";
@@ -24,12 +22,7 @@ export async function GET(_req: Request, { params }: RouteContext) {
   }
 
   if (!hasApiToken()) {
-    return NextResponse.json({
-      competition,
-      matches: getMockMatches(code),
-      standings: getMockStandings(),
-      isMockData: true,
-    });
+    return NextResponse.json({ error: "缺少 FOOTBALL_DATA_API_TOKEN，请在 .env.local 中配置。" }, { status: 503 });
   }
 
   try {
@@ -49,12 +42,6 @@ export async function GET(_req: Request, { params }: RouteContext) {
       isMockData: false,
     });
   } catch (error) {
-    return NextResponse.json({
-      competition,
-      matches: getMockMatches(code),
-      standings: getMockStandings(),
-      isMockData: true,
-      warning: error instanceof Error ? error.message : "获取真实数据失败，已切换演示数据",
-    });
+    return NextResponse.json({ error: error instanceof Error ? error.message : "获取真实数据失败" }, { status: 502 });
   }
 }

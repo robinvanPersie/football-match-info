@@ -31,16 +31,18 @@ function formatKickoffTime(utcDate: string) {
   });
 }
 
-function TeamWithLogo({ name, crest }: { name: string; crest?: string | null }) {
+function TeamWithLogo({ name, crest, align = "left" }: { name: string; crest?: string | null; align?: "left" | "right" }) {
   const zhName = getTeamZhName(name);
+  const justifyClass = align === "right" ? "justify-end text-right" : "justify-start text-left";
+
   return (
-    <div className="flex min-w-0 items-center gap-2">
+    <div className={`flex min-w-0 items-center gap-2 ${justifyClass}`}>
       {crest ? (
         // 用 img 避免额外配置 next/image remotePatterns
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={crest} alt={zhName} className="h-5 w-5 rounded-sm object-contain" />
+        <img src={crest} alt={zhName} className={`h-5 w-5 shrink-0 rounded-sm object-contain ${align === "right" ? "order-2" : ""}`} />
       ) : (
-        <div className="h-5 w-5 rounded-sm bg-gray-200" />
+        <div className={`h-5 w-5 shrink-0 rounded-sm bg-gray-200 ${align === "right" ? "order-2" : ""}`} />
       )}
       <span className="truncate text-sm font-medium text-gray-900">{zhName}</span>
     </div>
@@ -77,31 +79,26 @@ export default function MatchesSectionList({ matches }: Props) {
             {section.items.map((match) => {
               const roundLabel = getScheduleRoundLabel(match);
               return (
-              <li key={match.id} className="px-4 py-3">
-                <div className="grid grid-cols-1 items-center gap-2 md:grid-cols-[auto_1fr_auto_1fr_auto]">
-                  <div className="text-xs font-medium tabular-nums text-gray-500 md:pr-2">
-                    {formatKickoffTime(match.utcDate)}
-                  </div>
-
-                  <TeamWithLogo name={match.homeTeam.name} crest={match.homeTeam.crest} />
-
-                  <div className="justify-self-start md:justify-self-center">
-                    <div className="rounded-lg bg-gray-50 px-3 py-1 text-center text-sm font-semibold text-gray-900">
-                      {formatScore(match)}
+                <li key={match.id} className="px-3 py-3 sm:px-4">
+                  <div className="space-y-2">
+                    <div className="grid min-w-0 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 text-xs text-gray-500 sm:gap-3">
+                      <div className="min-w-0 justify-self-start font-medium tabular-nums">{formatKickoffTime(match.utcDate)}</div>
+                      <div className="max-w-[8rem] truncate text-center">{roundLabel ?? ""}</div>
+                      <div className="min-w-0 justify-self-end text-right">{match.status}</div>
                     </div>
-                    {roundLabel && (
-                      <div className="mt-1 text-center text-xs text-gray-500">{roundLabel}</div>
-                    )}
-                  </div>
 
-                  <div className="md:justify-self-end">
-                    <TeamWithLogo name={match.awayTeam.name} crest={match.awayTeam.crest} />
-                  </div>
+                    <div className="grid min-w-0 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 sm:gap-3">
+                      <TeamWithLogo name={match.homeTeam.name} crest={match.homeTeam.crest} />
 
-                  <div className="text-right text-xs text-gray-500">{match.status}</div>
-                </div>
-              </li>
-            );
+                      <div className="min-w-[4rem] rounded-lg bg-gray-50 px-2.5 py-1 text-center text-sm font-semibold tabular-nums text-gray-900 sm:px-3">
+                        {formatScore(match)}
+                      </div>
+
+                      <TeamWithLogo name={match.awayTeam.name} crest={match.awayTeam.crest} align="right" />
+                    </div>
+                  </div>
+                </li>
+              );
             })}
           </ul>
         </section>
@@ -109,4 +106,3 @@ export default function MatchesSectionList({ matches }: Props) {
     </div>
   );
 }
-

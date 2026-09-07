@@ -283,6 +283,8 @@ export default function HomePage() {
   }, [range.end, range.start, sortedMatches]);
 
   // 初始化：默认展示“离当前时间最近”的那一条，并在它两侧留出窗口，便于上下双向加载
+  // 数据集变化时必须同步重置分页窗口；这是有意的派生状态同步。
+  /* eslint-disable react-hooks/set-state-in-effect */
   useEffect(() => {
     if (!sortedMatches.length) {
       setRange({ start: 0, end: 0 });
@@ -310,6 +312,7 @@ export default function HomePage() {
       if (el) el.scrollTop = 0;
     });
   }, [sortedMatches]);
+  /* eslint-enable react-hooks/set-state-in-effect */
 
   const canLoadEarlier = range.start > 0; // 更早（更小的 utcDate）在数组更靠前
   const canLoadLater = range.end < sortedMatches.length; // 更晚（更大的 utcDate）在数组更靠后

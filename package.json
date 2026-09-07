@@ -1,31 +1,51 @@
 {
-  "name": "aifootball",
+  "name": "football-match-info",
   "version": "1.0.0",
   "private": true,
   "scripts": {
     "dev": "WATCHPACK_POLLING=true next dev",
+    "dev:vinext": "vinext dev",
     "build": "next build",
+    "build:vinext": "vinext build",
     "start": "next start",
-    "lint": "next lint"
+    "start:vinext": "vinext start",
+    "deploy": "vinext-cloudflare deploy",
+    "deploy:dry-run": "vinext-cloudflare deploy --dry-run",
+    "lint": "eslint .",
+    "typecheck": "next typegen --webpack && tsc --noEmit",
+    "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "description": "Football fixtures and standings dashboard based on football-data.org",
   "dependencies": {
-    "next": "^14.2.35",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "@vinext/cloudflare": "1.0.0-beta.7",
+    "next": "16.3.4",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "react-server-dom-webpack": "19.2.8",
+    "server-only": "0.0.1",
+    "vinext": "1.0.0-beta.9"
   },
   "devDependencies": {
-    "@types/node": "^20.17.57",
-    "@types/react": "^18.3.12",
-    "@types/react-dom": "^18.3.1",
+    "@cloudflare/vite-plugin": "1.31.0",
+    "@types/node": "25.5.0",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "6.0.1",
+    "@vitejs/plugin-rsc": "0.5.34",
     "autoprefixer": "^10.4.27",
-    "eslint": "^8.57.1",
-    "eslint-config-next": "^14.2.35",
-    "postcss": "^8.5.8",
-    "tailwindcss": "^3.4.17",
-    "typescript": "^5.9.3"
+    "eslint": "9.39.1",
+    "eslint-config-next": "16.3.4",
+    "postcss": "8.5.8",
+    "tailwindcss": "3.4.17",
+    "typescript": "5.9.3",
+    "vite": "8.0.0",
+    "wrangler": "4.80.0"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
   }
 }

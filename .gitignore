@@ -1,12 +1,19 @@
 # dependencies
 /node_modules
 
-# next.js
+# next.js / vinext / cloudflare
 /.next
+/.vinext
+/.wrangler
+/dist
 /out
+cloudflare-env.d.ts
+*.tsbuildinfo
 
-# local env files
+# local env and Wrangler secret files
 .env*.local
+.dev.vars
+.dev.vars.*
 
 # misc
 .DS_Store
